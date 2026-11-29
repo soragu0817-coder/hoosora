@@ -47,6 +47,27 @@ SITE = {
     "instagram": "",
 }
 
+# 후한의원 천안점 홈페이지의 시술 안내 페이지 (칼럼 머리말 "clinic": ["flat-wart"] 처럼 키로 연결)
+# 이벤트 페이지 주소가 바뀌면 여기 한 곳만 고치면 모든 칼럼에 반영됩니다.
+CLINIC_PAGES = {
+    "flat-wart": ("천안 편평사마귀 무제한 제거 안내 · 후한의원 천안점",
+                  "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=9522&cate=1744"),
+    "skin-tag": ("천안 쥐젖 무제한 제거 안내 · 후한의원 천안점",
+                 "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=10247&cate=1744"),
+}
+
+
+def clinic_box(meta):
+    keys = list(meta.get("clinic", []))
+    if "flat-wart/" in meta.get("topics", []) and "flat-wart" not in keys:
+        keys.insert(0, "flat-wart")
+    links = [CLINIC_PAGES[k] for k in keys if k in CLINIC_PAGES]
+    if not links:
+        return ""
+    ps = "".join(f'<p><a href="{u}" target="_blank" rel="noopener">{t} ›</a></p>' for t, u in links)
+    return f'\n<div class="article"><div class="links-box">{ps}</div></div>'
+
+
 NAV = [
     ("질환 정보", "/#diseases"),
     ("칼럼", "/column/"),
@@ -420,6 +441,7 @@ def main():
             if rel_dis:
                 lis = "".join(f'<li><a href="/{m["path"]}">{m["h1"]}</a></li>' for m, _ in [(x, None) for x in rel_dis])
                 body += f'\n<div class="article"><h2>더 자세한 질환 정보</h2><ul>{lis}</ul></div>'
+            body += clinic_box(meta)
         dest = OUT / meta["path"] / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(render(meta, body), encoding="utf-8")
