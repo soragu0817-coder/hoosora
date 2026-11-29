@@ -19,7 +19,7 @@
   - 예: 편평사마귀 칼럼 → `["blemish/", "flat-wart/"]`, 아토피 칼럼 → `["skin/"]`, 등드름 칼럼 → `["acne/body/"]`
 - 후한의원 천안점 시술 안내 링크(백링크): 칼럼 끝에 자동으로 붙는다. 시술 안내 페이지 주소는 `build.py`의 `CLINIC_PAGES` 한 곳에서 관리하고, 이벤트 페이지가 바뀌면 거기만 고친다.
   - `topics`로 자동 연결(`TOPIC_CLINIC`): `flat-wart/`, `acne/`(압출·여드름), `acne-mark/`, `acne/body/`, `facial-asymmetry/`, `diet/`
-  - 그 밖의 칼럼은 머리말에 `"clinic": ["키"]`를 넣는다: 쥐젖 `skin-tag`, 비립종 `milia`, 돌출점·점 `mole`, 흑자·기미·주근깨·오타모반 `blemish-etc`, 모공각화증 `keratosis-pilaris`, 지루성 피부염 `seborrheic`, 아토피 `atopic`, 건선 `psoriasis`, 모낭염 `folliculitis`, 그 밖의 피부질환 `skin`
+  - 그 밖의 칼럼은 머리말에 `"clinic": ["키"]`를 넣는다: 쥐젖 `skin-tag`, 비립종 `milia`, 돌출점·점 `mole`, 흑자·기미·주근깨·오타모반 `blemish-etc`, 모공각화증 `keratosis-pilaris`, 지루성 피부염 `seborrheic`, 아토피 `atopic`, 건선 `psoriasis`, 모낭염 `folliculitis`, 그 밖의 피부질환 `skin`, 아그네스 `agnes`, 한관종 `syringoma`
   - 모든 칼럼에 링크가 하나 이상 붙어야 한다.
 - 구조: 굵은 결론 한 줄(`.answer`) → 공감 도입 → 원인/설명 → 표 또는 목록 → 한의원에서 하는 것 → 정리(관련 질환 페이지 링크) → FAQ 2~4개(`<details class="faq">`, 마지막 질문에 "천안" 포함)
 - FAQ 질문도 구체적으로. "첫 진료 때는 무엇을 하나요?"처럼 넓은 질문은 쓰지 않는다.
