@@ -50,17 +50,42 @@ SITE = {
 # 후한의원 천안점 홈페이지의 시술 안내 페이지 (칼럼 머리말 "clinic": ["flat-wart"] 처럼 키로 연결)
 # 이벤트 페이지 주소가 바뀌면 여기 한 곳만 고치면 모든 칼럼에 반영됩니다.
 CLINIC_PAGES = {
-    "flat-wart": ("천안 편평사마귀 무제한 제거 안내 · 후한의원 천안점",
-                  "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=9522&cate=1744"),
-    "skin-tag": ("천안 쥐젖 무제한 제거 안내 · 후한의원 천안점",
-                 "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=10247&cate=1744"),
+    "flat-wart": ("천안 편평사마귀 무제한 제거 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=9522&cate=1744"),
+    "skin-tag": ("천안 쥐젖 무제한 제거 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=10247&cate=1744"),
+    "milia": ("천안 비립종 제거 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=10262&cate=1744"),
+    "mole": ("천안 돌출점 제거 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=8622&cate=2164"),
+    "blemish-etc": ("천안 점·잡티 제거 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/eventList.php?cate=2164"),
+    "acne-extraction": ("천안 여드름 압출 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=9507&cate=2006"),
+    "acne": ("천안 여드름 치료 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/eventList.php?cate=2006"),
+    "acne-mark": ("천안 여드름 흉터·자국 치료 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/eventList.php?cate=1693"),
+    "back-acne": ("천안 등드름·가슴여드름 관리 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/eventList.php?cate=2003"),
+    "facial-asymmetry": ("천안 안면비대칭 교정 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=10806&cate=2218"),
+    "diet": ("천안 다이어트 한약 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/eventList.php?cate=1734"),
+    "keratosis-pilaris": ("천안 모공각화증 관리 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/eventList.php?cate=2007"),
+    "seborrheic": ("천안 지루성 피부염 치료 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=10518&cate=2004"),
+    "atopic": ("천안 아토피 피부염 치료 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=10517&cate=2004"),
+    "psoriasis": ("천안 건선 치료 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=10519&cate=2004"),
+    "folliculitis": ("천안 모낭염 진정케어 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=10484&cate=2004"),
+    "skin": ("천안 피부질환 치료 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/eventList.php?cate=2004"),
+}
+
+# 칼럼 topics에 따라 자동으로 붙는 시술 안내 링크
+TOPIC_CLINIC = {
+    "flat-wart/": ["flat-wart"],
+    "acne/": ["acne-extraction", "acne"],
+    "acne-mark/": ["acne-mark"],
+    "acne/body/": ["back-acne"],
+    "facial-asymmetry/": ["facial-asymmetry"],
+    "diet/": ["diet"],
 }
 
 
 def clinic_box(meta):
-    keys = list(meta.get("clinic", []))
-    if "flat-wart/" in meta.get("topics", []) and "flat-wart" not in keys:
-        keys.insert(0, "flat-wart")
+    keys = []
+    for t in meta.get("topics", []):
+        keys += TOPIC_CLINIC.get(t, [])
+    keys += meta.get("clinic", [])
+    keys = list(dict.fromkeys(keys))[:4]
     links = [CLINIC_PAGES[k] for k in keys if k in CLINIC_PAGES]
     if not links:
         return ""
