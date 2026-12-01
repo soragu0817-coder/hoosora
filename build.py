@@ -68,6 +68,7 @@ CLINIC_PAGES = {
     "folliculitis": ("천안 모낭염 진정케어 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=10484&cate=2004"),
     "skin": ("천안 피부질환 치료 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/eventList.php?cate=2004"),
     "agnes": ("천안 여드름 아그네스 이벤트 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=10805"),
+    "diet-event": ("천안 다이어트 한약 이벤트 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=8605&cate=1734"),
     "syringoma": ("천안 한관종 치료 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=9509"),
 }
 
