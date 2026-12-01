@@ -47,52 +47,119 @@ SITE = {
     "instagram": "",
 }
 
-# 후한의원 천안점 홈페이지의 시술 안내 페이지 (칼럼 머리말 "clinic": ["flat-wart"] 처럼 키로 연결)
-# 이벤트 페이지 주소가 바뀌면 여기 한 곳만 고치면 모든 칼럼에 반영됩니다.
+# 후한의원 천안점 홈페이지의 이벤트(시술 안내) 페이지. 주소가 바뀌면 여기 한 곳만 고치면 모든 칼럼에 반영됩니다.
+# 개별 이벤트는 "이름 · 후한의원 천안점", 분야 전체 목록은 "천안 ○○ 이벤트 전체 보기"로 표시합니다. 가격은 적지 않습니다.
+_V = "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i="
+_L = "https://ca.hooclinic.co.kr/clinicPrice/eventList.php?cate="
 CLINIC_PAGES = {
-    "flat-wart": ("천안 편평사마귀 무제한 제거 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=9522&cate=1744"),
-    "skin-tag": ("천안 쥐젖 무제한 제거 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=10247&cate=1744"),
-    "milia": ("천안 비립종 제거 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=10262&cate=1744"),
-    "mole": ("천안 돌출점 제거 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=8622&cate=2164"),
-    "blemish-etc": ("천안 점·잡티 제거 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/eventList.php?cate=2164"),
-    "acne-extraction": ("천안 여드름 압출 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=9507&cate=2006"),
-    "acne": ("천안 여드름 치료 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/eventList.php?cate=2006"),
-    "acne-mark": ("천안 여드름 흉터·자국 치료 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/eventList.php?cate=1693"),
-    "back-acne": ("천안 등드름·가슴여드름 관리 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/eventList.php?cate=2003"),
-    "facial-asymmetry": ("천안 안면비대칭 교정 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=10806&cate=2218"),
-    "diet": ("천안 다이어트 한약 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/eventList.php?cate=1734"),
-    "keratosis-pilaris": ("천안 모공각화증 관리 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/eventList.php?cate=2007"),
-    "seborrheic": ("천안 지루성 피부염 치료 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=10518&cate=2004"),
-    "atopic": ("천안 아토피 피부염 치료 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=10517&cate=2004"),
-    "psoriasis": ("천안 건선 치료 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=10519&cate=2004"),
-    "folliculitis": ("천안 모낭염 진정케어 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=10484&cate=2004"),
-    "skin": ("천안 피부질환 치료 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/eventList.php?cate=2004"),
-    "agnes": ("천안 여드름 아그네스 이벤트 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=10805"),
-    "diet-event": ("천안 다이어트 한약 이벤트 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=8605&cate=1734"),
-    "syringoma": ("천안 한관종 치료 안내 · 후한의원 천안점", "https://ca.hooclinic.co.kr/clinicPrice/clinicView.php?i=9509"),
+    # 여드름
+    "acne-all": ("천안 여드름 이벤트 전체 보기", _L + "2006"),
+    "acne-package": ("4주·8주 맞춤 여드름 패키지", _V + "11028"),
+    "agnes-fullface": ("아그네스 풀페이스", _V + "10805"),
+    "acne-extraction-care": ("여드름 압출 케어", _V + "9507"),
+    "acne-extraction-pdt": ("압출 + PDT 블루라이트", _V + "10458"),
+    "acne-extraction-rosepeel": ("압출 + 로제필", _V + "10251"),
+    # 등·가슴 여드름
+    "back-acne-all": ("천안 등·가슴 여드름 이벤트 전체 보기", _L + "2003"),
+    "back-acne-peel": ("등드름 후윤약초필링", _V + "9526"),
+    # 여드름 흉터·자국
+    "acne-mark-all": ("천안 여드름 흉터·자국 이벤트 전체 보기", _L + "1693"),
+    "acne-mark-trans": ("파인 흉터 트랜스테라피", _V + "8558"),
+    "acne-mark-dual": ("여드름 자국 듀얼테라피", _V + "9517"),
+    "acne-mark-mt": ("깊은 흉터 엠티테라피", _V + "9516"),
+    # 모공각화증
+    "kp-all": ("천안 모공각화증 이벤트 전체 보기", _L + "2007"),
+    "kp-peel": ("팔 모공각화증 후윤약초필링", _V + "9525"),
+    # 편평사마귀·쥐젖·비립종
+    "wart-all": ("천안 편평사마귀·쥐젖·비립종 이벤트 전체 보기", _L + "1744"),
+    "flat-wart-removal": ("편평사마귀 개수별·부위별 제거", _V + "9522"),
+    "skin-tag-removal": ("목 쥐젖 무제한 제거", _V + "10247"),
+    "milia-removal": ("비립종 제거", _V + "10262"),
+    # 점·한관종·피지샘증식증·잡티
+    "blemish-all": ("천안 점·한관종·잡티 이벤트 전체 보기", _L + "2164"),
+    "mole-removal": ("돌출점 제거", _V + "8622"),
+    "syringoma-care": ("한관종 치료", _V + "9509"),
+    "sebaceous-care": ("피지샘증식증 치료", _V + "9508"),
+    "freckle-fullface": ("주근깨 풀페이스 제거", _V + "10932"),
+    # 피부질환
+    "skin-all": ("천안 피부질환 이벤트 전체 보기", _L + "2004"),
+    "folliculitis-care": ("모낭염 치료", _V + "10484"),
+    "seborrheic-care": ("지루성 피부염 치료", _V + "10518"),
+    "atopic-care": ("아토피 피부염 치료", _V + "10517"),
+    "psoriasis-care": ("건선 치료", _V + "10519"),
+    # 리프팅 (지금은 연결된 칼럼 분야 없음)
+    "lifting-all": ("천안 리프팅 이벤트 전체 보기", _L + "2127"),
+    "inmode": ("인모드 FX·포마", _V + "10524"),
+    "shrink": ("슈링크 유니버스 300샷", _V + "10246"),
+    # 안면비대칭
+    "fa-all": ("천안 안면비대칭 이벤트 전체 보기", _L + "2218"),
+    "fa-trial": ("안면비대칭 교정 1회 체험", _V + "10806"),
+    # 다이어트
+    "diet-all": ("천안 다이어트 이벤트 전체 보기", _L + "1734"),
+    "diet-dayo": ("다요정·다요스틱", _V + "8605"),
+    "diet-migam": ("미감탕", _V + "9519"),
+    "diet-migam-s": ("미감S시럽", _V + "9513"),
+    "diet-bium": ("비움탕", _V + "9520"),
+    "diet-pharmacopuncture": ("지방분해약침", _V + "9514"),
+    "diet-rf": ("고주파 관리", _V + "9515"),
 }
 
-# 칼럼 topics에 따라 자동으로 붙는 시술 안내 링크
+# 칼럼 머리말 "clinic": ["키"]와 topics가 쓰는 묶음. 개별 이벤트 먼저, 분야 전체 목록은 마지막.
+CLINIC_GROUPS = {
+    "acne": ["acne-package", "acne-extraction-care", "acne-extraction-pdt", "acne-extraction-rosepeel", "acne-all"],
+    "agnes": ["agnes-fullface", "acne-package", "acne-all"],
+    "back-acne": ["back-acne-peel", "back-acne-all"],
+    "acne-mark": ["acne-mark-dual", "acne-mark-trans", "acne-mark-mt", "acne-mark-all"],
+    "keratosis-pilaris": ["kp-peel", "kp-all"],
+    "flat-wart": ["flat-wart-removal", "wart-all"],
+    "skin-tag": ["skin-tag-removal", "wart-all"],
+    "milia": ["milia-removal", "wart-all"],
+    "mole": ["mole-removal", "blemish-all"],
+    "syringoma": ["syringoma-care", "blemish-all"],
+    "sebaceous": ["sebaceous-care", "blemish-all"],
+    "freckle": ["freckle-fullface", "blemish-all"],
+    "blemish-etc": ["blemish-all"],
+    "skin": ["skin-all"],
+    "folliculitis": ["folliculitis-care", "skin-all"],
+    "seborrheic": ["seborrheic-care", "skin-all"],
+    "atopic": ["atopic-care", "skin-all"],
+    "psoriasis": ["psoriasis-care", "skin-all"],
+    "lifting": ["inmode", "shrink", "lifting-all"],
+    "facial-asymmetry": ["fa-trial", "fa-all"],
+    "diet": ["diet-dayo", "diet-migam", "diet-migam-s", "diet-bium", "diet-all"],
+    "diet-body": ["diet-pharmacopuncture", "diet-rf", "diet-all"],
+}
+
+# 칼럼 topics에 따라 자동으로 붙는 묶음
 TOPIC_CLINIC = {
     "flat-wart/": ["flat-wart"],
-    "acne/": ["acne-extraction", "acne"],
+    "acne/": ["acne"],
     "acne-mark/": ["acne-mark"],
     "acne/body/": ["back-acne"],
     "facial-asymmetry/": ["facial-asymmetry"],
     "diet/": ["diet"],
 }
 
+CLINIC_MAX_LINKS = 6
+
 
 def clinic_box(meta):
-    keys = []
+    groups = list(meta.get("clinic", []))  # 직접 지정한 묶음이 먼저
     for t in meta.get("topics", []):
-        keys += TOPIC_CLINIC.get(t, [])
-    keys += meta.get("clinic", [])
-    keys = list(dict.fromkeys(keys))[:4]
-    links = [CLINIC_PAGES[k] for k in keys if k in CLINIC_PAGES]
-    if not links:
+        groups += TOPIC_CLINIC.get(t, [])
+    lists = [CLINIC_GROUPS.get(g, [g]) for g in dict.fromkeys(groups)]
+    # 여러 묶음이 겹치면 개별 이벤트를 번갈아 먼저 넣고, 분야 전체 목록은 뒤로
+    specific, overview = [], []
+    for i in range(max((len(l) for l in lists), default=0)):
+        for l in lists:
+            if i < len(l):
+                (overview if l[i].endswith("-all") else specific).append(l[i])
+    keys = [k for k in dict.fromkeys(specific + overview) if k in CLINIC_PAGES][:CLINIC_MAX_LINKS]
+    if not keys:
         return ""
-    ps = "".join(f'<p><a href="{u}" target="_blank" rel="noopener">{t} ›</a></p>' for t, u in links)
+    ps = "".join(
+        f'<p><a href="{CLINIC_PAGES[k][1]}" target="_blank" rel="noopener">{CLINIC_PAGES[k][0]} · 후한의원 천안점 ›</a></p>'
+        for k in keys)
     return f'\n<div class="article"><div class="links-box">{ps}</div></div>'
 
 

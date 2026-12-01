@@ -17,9 +17,9 @@
   - 안면비대칭은 기타가 아니라 메인 진료 분야다.
   - 질환 페이지: `acne/`, `acne/body/`, `acne-mark/`, `flat-wart/`, `diet/`, `facial-asymmetry/`
   - 예: 편평사마귀 칼럼 → `["blemish/", "flat-wart/"]`, 아토피 칼럼 → `["skin/"]`, 등드름 칼럼 → `["acne/body/"]`
-- 후한의원 천안점 시술 안내 링크(백링크): 칼럼 끝에 자동으로 붙는다. 시술 안내 페이지 주소는 `build.py`의 `CLINIC_PAGES` 한 곳에서 관리하고, 이벤트 페이지가 바뀌면 거기만 고친다.
-  - `topics`로 자동 연결(`TOPIC_CLINIC`): `flat-wart/`, `acne/`(압출·여드름), `acne-mark/`, `acne/body/`, `facial-asymmetry/`, `diet/`
-  - 그 밖의 칼럼은 머리말에 `"clinic": ["키"]`를 넣는다: 쥐젖 `skin-tag`, 비립종 `milia`, 돌출점·점 `mole`, 흑자·기미·주근깨·오타모반 `blemish-etc`, 모공각화증 `keratosis-pilaris`, 지루성 피부염 `seborrheic`, 아토피 `atopic`, 건선 `psoriasis`, 모낭염 `folliculitis`, 그 밖의 피부질환 `skin`, 아그네스 `agnes`, 한관종 `syringoma`
+- 후한의원 천안점 이벤트 링크(백링크): 칼럼 끝에 자동으로 붙는다. 이벤트 페이지 주소는 `build.py`의 `CLINIC_PAGES`, 어떤 칼럼에 어떤 이벤트를 붙일지는 `CLINIC_GROUPS` 한 곳에서 관리하고, 이벤트가 바뀌면 거기만 고친다. 링크는 칼럼당 최대 6개, 개별 이벤트가 먼저 오고 "분야 전체 보기" 목록이 뒤에 온다. 링크 문구에 가격은 넣지 않는다.
+  - `topics`로 자동 연결(`TOPIC_CLINIC`): `acne/`(맞춤 여드름 패키지·압출 케어·압출+PDT·압출+로제필), `acne/body/`(등드름 후윤약초필링), `acne-mark/`(듀얼테라피·트랜스테라피·엠티테라피), `flat-wart/`(편평사마귀 제거), `facial-asymmetry/`(교정 1회 체험), `diet/`(다요정·다요스틱·미감탕·미감S시럽·비움탕)
+  - 그 밖의 칼럼은 머리말에 `"clinic": ["키"]`를 넣는다(머리말 키가 topics보다 먼저 붙는다): 아그네스 `agnes`, 쥐젖 `skin-tag`, 비립종 `milia`, 돌출점·점 `mole`, 한관종 `syringoma`, 피지샘증식증 `sebaceous`, 주근깨 `freckle`, 흑자·기미·오타모반 `blemish-etc`, 모공각화증 `keratosis-pilaris`, 지루성 피부염 `seborrheic`, 아토피 `atopic`, 건선 `psoriasis`, 모낭염 `folliculitis`, 그 밖의 피부질환 `skin`, 부분비만·셀룰라이트 같은 몸매 관리 다이어트 칼럼은 `diet-body`(지방분해약침·고주파 관리)를 추가
   - 모든 칼럼에 링크가 하나 이상 붙어야 한다.
 - 구조: 굵은 결론 한 줄(`.answer`) → 공감 도입 → 원인/설명 → 표 또는 목록 → 한의원에서 하는 것 → 정리(관련 질환 페이지 링크) → FAQ 2~4개(`<details class="faq">`, 마지막 질문에 "천안" 포함)
 - FAQ 질문도 구체적으로. "첫 진료 때는 무엇을 하나요?"처럼 넓은 질문은 쓰지 않는다.
