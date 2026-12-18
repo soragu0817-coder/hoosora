@@ -149,7 +149,7 @@
 
 ## 모공각화증
 - [x] 팔 뒤쪽이 닭살처럼 오돌토돌해요, 모공각화증인가요? (2026-11-18, /column/keratosis-pilaris-arm-goosebumps/)
-- [ ] 모공각화증 때밀이로 밀면 없어지나요?
+- [x] 모공각화증 때밀이로 밀면 없어지나요? (2026-12-18, /column/keratosis-pilaris-scrub-towel/)
 - [x] 모공각화증은 왜 겨울에 더 심해지나요? (2026-10-17, /column/keratosis-pilaris-winter/)
 - [x] 모공각화증 보습제는 어떤 걸 발라야 하나요? (2026-11-09, /column/keratosis-pilaris-moisturizer/)
 - [ ] 아이 팔에 오돌토돌한 게 있는데 유전인가요?
