@@ -225,7 +225,7 @@
 - [x] 두피 건선, 비듬이랑 어떻게 다른가요? (2026-11-29, /column/scalp-psoriasis-vs-dandruff/)
 - [x] 건선이 겨울에 심해지는 이유는요? (2026-10-21, /column/psoriasis-winter/)
 - [ ] 손발톱에 작은 구멍이 패였어요, 건선과 관련이 있나요?
-- [ ] 건선 있는 사람이 목욕탕·사우나 가도 되나요?
+- [x] 건선 있는 사람이 목욕탕·사우나 가도 되나요? (2026-12-26, /column/psoriasis-public-bath-sauna/)
 
 ### 탈모
 - [x] 머리카락이 하루에 몇 개 빠지면 탈모인가요? (2026-11-03, /column/hair-loss-daily-count/)
